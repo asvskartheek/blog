@@ -12,7 +12,7 @@ function watch(start) {
 }
 play.onclick = () => watch();
 video.addEventListener('click', () => { if (!play.hidden) watch(); });
-const chapters = [[0,'Would you trust this route?'],[29.505,'Check the connection'],[67.288,'Persistent reasoning'],[122.71,'Work backwards'],[185.016,'Inside the system'],[239.723,'Two clocks'],[310.563,'High effort or persistence?'],[357.631,'When evidence is wrong'],[387.245,'Your turn'],[419.92,'Explain it from memory']];
+const chapters = [[0, "What would improve a wrong answer?"], [29.484, "What persistent reasoning means"], [48.335, "Retry or use feedback?"], [79.918, "Experiment with two constraints"], [171.686, "How evidence travels between attempts"], [211.32, "Two different deadlines"], [252.449, "What the Responses API controls"], [292.476, "High effort or persistence?"], [314.738, "Research and the limits of evidence"], [359.364, "Measuring the benefit"], [383.306, "Try it on your own task"]];
 for (const [start, title] of chapters) {
   const button = document.createElement('button');
   const time = Math.floor(start/60) + ':' + String(Math.floor(start%60)).padStart(2,'0');
@@ -65,19 +65,61 @@ function historyView() {
 $('#next').onclick = () => { shown=shown%entries.length+1;historyView(); };
 historyView();
 const questions = [
- ['You have four minutes between trains. What do you need to know before accepting the route?', ['How often the route is recommended','How long it takes to change platforms','How many trains run tomorrow'],1,'A connection is only feasible if the walk fits inside the gap. The station map gives you a test the timetable alone cannot provide.'],
- ['The 9:30 train is easy to catch but arrives at 9:52. What should you do?', ['Find an earlier blue train and recheck both constraints','Accept it because the transfer works','Ask for the same timetable again'],0,'Your original goal still matters. Working backwards from the 9:24 departure gives a latest arrival at Central of 9:18 for a six-minute walk.'],
- ['What lets a later attempt use a map result from an earlier one?', ['Retraining the model after every trip','Always waiting the full 24 hours','An ordered task history with matched requests and results'],2,'Task history connects the six-minute result to the correct question. The next search can use it as a constraint.'],
- ['A tool takes three hours in a 24-hour work window. Nothing else takes time. How much remains?', ['24 hours, because a result starts a new window','21 hours','Until 9:50 on the travel day'],1,'The tool wait counts against the model’s deadline. Your arrival time belongs to the trip itself.'],
- ['Which statement best describes the difference between high effort and persistence?', ['Only persistence allows tool calls','Persistence guarantees a correct result','High effort encourages more reasoning tokens. Persistence budgets time across attempts.'],2,'Both modes can use tools. Extra time helps most when the model can test its progress against reliable evidence.'],
- ['Repairs extend the walk to ten minutes. What should the next search ask for?', ['An arrival at Central by 9:14','An arrival at Central by 9:18','Any green train leaving after 9:30'],0,'Subtract ten minutes from 9:24. Even 9:15 is too late, so neither blue train shown works. You need new options.']
+  [
+    'A system makes three attempts. Which observation best shows that feedback shaped the search?',
+    ['Each attempt ran longer than the previous one.', 'A failed check ruled out an assumption and the next attempt tested a different one.', 'The three answers used different wording.'],
+    1,
+    'Look for a specific result that changed a decision. More time and varied wording alone cannot establish that.'
+  ],
+  [
+    'A team turns on background mode so a long job can finish after the app closes. What can you infer?',
+    ['They can retrieve the response later. The reasoning mode is a separate choice.', 'The model automatically gets a 24-hour reasoning window.', 'Each tool result now starts a new task.'],
+    0,
+    'Background mode controls delivery. Persistent reasoning has its own deadline setting and requires the hosted clock.'
+  ],
+  [
+    'A model can check the time but needs to know whether a page works with a keyboard. What is missing?',
+    ['A longer deadline for reading the HTML', 'A higher reasoning effort setting alongside persistence', 'A browser test or observations from someone trying the keyboard flow'],
+    2,
+    'A clock measures time. An accessibility claim needs evidence about behavior. A test can reveal a focus trap the model overlooked.'
+  ],
+  [
+    'A task spends one hour queued and four waiting for a tool. You add a clarification while it runs. With no other elapsed time, how much of a 24-hour window remains?',
+    ['19 hours', '20 hours', '24 hours'],
+    0,
+    'Both waits count. A mid-task clarification changes the instructions while keeping the existing cutoff.'
+  ],
+  [
+    'A draft must include five quotations of 30 words each and stay under 120 words total. What should happen next?',
+    ['Keep rewriting until the timer expires.', 'Explain the conflict and ask which requirement can change.', 'Omit two quotations to meet the word count.'],
+    1,
+    'The quotations alone need 150 words. A verified conflict is useful progress. A silent change to the goal would hide the failure.'
+  ],
+  [
+    'An assistant cites four independent-looking reviews that all reproduce one vendor test. Which follow-up adds the most evidence?',
+    ['Average the four reported scores.', 'Request a longer summary of the reviews.', 'Check an independent measurement under comparable conditions.'],
+    2,
+    'Repeated reports of one measurement share its weaknesses. A separate measurement can challenge the original result.'
+  ],
+  [
+    'A tool fixed the last failing test. Earlier tests passed before the fix. When should the model report success?',
+    ['After checking that the fix still satisfies the full set of requirements.', 'As soon as the last failing test passes.', 'Only after using the entire time window.'],
+    0,
+    'A local repair can introduce a regression elsewhere. Verify the whole goal and finish once the evidence is sufficient.'
+  ],
+  [
+    'How would you compare high effort with persistence for a code migration?',
+    ['Count how many times each mode calls tools.', 'Use the same tasks and tools, then compare unseen tests, time and token cost.', 'Compare the lengths of the final explanations.'],
+    1,
+    'Both modes can use tools. High effort encourages more reasoning tokens. Persistence lets the model manage time across attempts. Judge the results against the same independent standard.'
+  ]
 ];
 const quiz = $('#quiz');
 let queue, wrong, current;
 function start(ids) {queue=ids;wrong=[];current=0;showQuestion();}
 function showQuestion() {
   if(current===queue.length){
-    quiz.innerHTML='<div class="meta">Review complete</div><h3>'+ (queue.length-wrong.length)+' of '+queue.length+' correct</h3><p>'+(wrong.length?'Revisit the questions you missed while the example is fresh.':'Tomorrow, try explaining how a missed train changes the next search without looking back.')+'</p><button>'+(wrong.length?'Retry missed questions':'Practice again')+'</button>';
+    quiz.innerHTML='<div class="meta">Review complete</div><h3>'+ (queue.length-wrong.length)+' of '+queue.length+' correct</h3><p>'+(wrong.length?'Revisit the questions you missed while the example is fresh.':'Tomorrow, try naming one task where more time helps and one where you need better evidence instead.')+'</p><button>'+(wrong.length?'Retry missed questions':'Practice again')+'</button>';
     quiz.querySelector('button').onclick=()=>start(wrong.length?[...wrong]:questions.map((_,i)=>i));
     return;
   }

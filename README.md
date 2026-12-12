@@ -11,3 +11,11 @@ Run `python3 -m http.server 8000` from the repository root to preview the text a
 - [Persistent reasoning and the train you almost caught](https://asvskartheek.github.io/blog/persistent-reasoning/)
 
 DM Sans and Fraunces are distributed under the SIL Open Font License. See `fonts/`.
+
+## Interactive lesson
+
+The persistent reasoning entry runs Python on demand using the base MicroPython WebAssembly build from [@micropython/micropython-webassembly-pyscript 1.29.0-6](https://www.npmjs.com/package/@micropython/micropython-webassembly-pyscript/v/1.29.0-6). The runtime and [license](persistent-reasoning/python/LICENSE.txt) are served locally. Each run starts a fresh worker with a 12-second timeout. Keep the default textarea in sync with `batch.py`.
+
+The API section is a code example only. Never add a key to the repository. The SDK example must run in a separate trusted environment and may incur charges. The local simulation uses invented measurements. Check the [official guide](https://developers.openai.com/api/docs/guides/persistent-reasoning) before changing the API settings.
+
+When changing the video, update the transcript, captions, chapter track, chapter buttons and duration together.

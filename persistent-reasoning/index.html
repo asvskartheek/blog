@@ -2,12 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Persistent reasoning and the train you almost caught · Kartheek Akella</title>
-<meta name="description" content="Explore OpenAI’s persistent reasoning mode through a train connection. Change the timetable, test your plan and practice six questions.">
+<meta name="description" content="Learn how persistent reasoning uses time and feedback. Run a Python experiment, inspect the OpenAI Responses API and test your understanding.">
 <meta name="theme-color" content="#faf7ef"><meta property="og:type" content="article">
 <meta property="og:title" content="Persistent reasoning and the train you almost caught">
 <meta property="og:image" content="https://asvskartheek.github.io/blog/persistent-reasoning/poster.jpg">
 <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Field Notes"><link rel="canonical" href="https://asvskartheek.github.io/blog/persistent-reasoning/">
-<link rel="stylesheet" href="../style.css"><script defer src="lesson.js"></script>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="lab.css"><script defer src="lesson.js?v=2"></script><script defer src="lab.js"></script>
 <link rel="icon" href="../mark.svg"></head><body id="top">
 <a class="skip" href="#article">Skip to lesson</a>
 <header><a class="brand" href="../"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#b83920"/><path d="M6 24L16 12h5L11 24m3 0 10-12h5L19 24m3 0 8-9 3 4-5 5M8 28h20" fill="#fff5df" stroke="#fff5df" stroke-width="1.5"/></svg>Kartheek Akella</a>
@@ -15,14 +15,19 @@
 <main>
 <div class="intro"><div class="tag">AI FIELD NOTES <i></i> 01</div>
 <h1>Persistent reasoning <br><em>and the train you almost caught</em></h1>
-<p>OpenAI’s new reasoning mode gives a model time to test a plan, discover where it breaks and try again. A four-minute connection shows why that matters.</p></div>
+<p>When an AI gets something wrong, what helps more — another hour to think, or a test that shows exactly where it failed?</p>
+<div class="reference"><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">Original guide · OpenAI Developers ↗</a><a href="#python">Try Python ↓</a><a href="#api">See the API ↓</a></div></div>
 <figure id="film">
-<div class="cinema"><video controls playsinline preload="none" poster="poster.svg" aria-label="Persistent reasoning explained through a missed train"><source src="lesson.mp4" type="video/mp4"><track kind="chapters" src="chapters.vtt" srclang="en" label="Lesson chapters"><a href="lesson.mp4">Download the video</a></video>
-<button id="play" hidden><span>▶︎</span> Watch the lesson <small>7:19</small></button></div>
-<figcaption><span>THE MISSED TRAIN &nbsp; / &nbsp; Narrated lesson</span><a href="transcript.html">Read transcript ↗</a></figcaption>
+<div class="cinema"><video controls playsinline preload="none" poster="poster.svg" aria-label="Persistent reasoning, feedback and the Responses API"><source src="reasoning.mp4" type="video/mp4"><track kind="chapters" src="sections.vtt" srclang="en" label="Lesson chapters"><a href="reasoning.mp4">Download the video</a></video>
+<button id="play" hidden><span>▶︎</span> Watch the lesson <small>6:47</small></button></div>
+<figcaption><span>Persistent reasoning &nbsp; / &nbsp; Video lesson</span><a href="transcript.html">Read transcript ↗</a></figcaption>
 <details class="chapters"><summary>Jump to a chapter</summary><div id="jump"></div></details>
 </figure>
 <article id="article">
+<section><h2>What makes a second attempt better?</h2>
+<p>Suppose three people review a budget and agree it works. Then you discover they all used last year’s prices. A fourth opinion might help. A fresh quote from a supplier would do something more useful. It would change the calculation.</p>
+<p>OpenAI’s <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">persistent reasoning guide</a> describes a beta mode for GPT-6.3 Astra. It lets the model manage time across attempts at one task. The model can use tools, check what happened and change its approach before it finishes.</p>
+<p>The question to keep asking is <em>what did the last attempt teach us that changes the next one?</em> We’ll try that first with a train connection, then with code and a research claim.</p></section>
 <section><div class="tag">01 <i></i> THE PROBLEM</div>
 <h2>Would you take this train?</h2>
 <p>You have an exam at 10. Your exam hall is right beside Campus Station. You want to be there by <strong>9:50</strong>, with ten minutes to settle in.</p>
@@ -48,8 +53,8 @@
 <p>Work backwards instead. To board at 9:24 after six minutes on foot, arrive by 9:18. The 9:15 train gives you three minutes on the platform and gets you to Campus at 9:40. Both checks pass.</p>
 </section>
 <section><div class="tag">03 <i></i> THE IDEA</div>
-<h2>What persists?</h2>
-<p>The goal stays in view as the model works through several attempts. In OpenAI’s beta <strong>persistent reasoning</strong> mode, GPT-6.3 Astra can manage its time across tool calls and use what it discovers to revise its approach.</p>
+<h2>What carries over to other tasks?</h2>
+<p>Three things matter. <strong>Keep the goal fixed.</strong> Decide what would count as success. <strong>Look for a result that could change your mind.</strong> A failed test can narrow the search. <strong>Check the whole solution again.</strong> The latest fix may have broken an earlier requirement.</p>
 <p>Think about the difference between asking for “another route” and asking for “a train that reaches Central by 9:18.” The second question carries forward the evidence that made the first plan fail.</p>
 <blockquote>The most useful thing a failed attempt can give you is a better next question.</blockquote>
 <p>That continuity lasts within the task. It doesn’t mean the model retrains itself on your commute or remembers you forever.</p>
@@ -64,22 +69,109 @@
 <li><strong>Check</strong>9:20 + 6 minutes = 9:26. The connection fails.</li>
 <li><strong>Revised search</strong>Find arrivals by 9:18. Test the whole journey again.</li></ol>
 <div class="actions"><button id="next">Next entry →</button><span id="count" aria-live="polite"></span></div></div>
-<p>The history preserves the order of the task, tool requests and results. A system can reference stored history or replay it in order, including encrypted reasoning items. This notebook illustrates the observable workflow. OpenAI’s guide leaves the internal training recipe unspecified.</p>
+<p>The <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning#manage-a-deadline-across-requests">task history</a> preserves the order of instructions, tool requests and results. A system can reference stored history or replay it in order, including encrypted reasoning items. This notebook illustrates the observable workflow. OpenAI’s guide leaves the internal training recipe unspecified.</p>
 <h3>There are two clocks</h3>
 <p>9:50 is <em>your</em> constraint. The model has a separate deadline for working on the task. The beta mode gives it up to 24 hours. It can finish earlier.</p>
-<p>Imagine a slow tool takes three hours. That leaves 21 hours if nothing else took time. Queue time counts too. A new tool result or a correction you send mid-task keeps the original cutoff. If another step is needed after time runs out, the task can end incomplete.</p>
+<p>Imagine a slow tool takes three hours. That leaves 21 hours if nothing else took time. Queue time counts too. A new tool result, a correction you send mid-task or a condensed version of the history keeps the original cutoff. A step in progress can finish after it. If another step is still needed, the task can end <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning#handle-an-expired-deadline">incomplete</a>.</p>
 </section>
-<section><div class="tag">05 <i></i> THE TRADE-OFF</div>
+<section id="python"><div class="tag">05 <i></i> PYTHON LAB</div>
+<h2>When does trying again stop helping?</h2>
+<p>You’re importing records into a database. Larger batches finish sooner but use more memory. Your target is <strong>at most 10 minutes and 500 MB</strong>. What happens if you start with 1,000 records at a time?</p>
+<p>This toy model uses two made-up formulas. If a batch needs too much memory, halve it. If it takes too long, double it. Run the code once, then change <code>limit_mb</code> to <strong>300</strong>. Predict the next two batch sizes before you run it again.</p>
+<div class="sandbox">
+<div class="codebar"><label for="editor">batch.py · Editable</label><button id="restore">Reset code</button></div>
+<textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="local-note">limit_mb = 500
+limit_min = 10
+batch = 1000
+
+for attempt in range(1, 5):
+    mb = batch * 0.8
+    minutes = 4000 / batch
+    print(&quot;Try&quot;, attempt, &quot;-&quot;, batch, &quot;rows&quot;)
+    print(&quot; &quot;, mb, &quot;MB /&quot;, minutes, &quot;min&quot;)
+
+    if mb &gt; limit_mb:
+        print(&quot;  Too much memory&quot;)
+        batch //= 2
+    elif minutes &gt; limit_min:
+        print(&quot;  Too slow&quot;)
+        batch *= 2
+    else:
+        print(&quot;  Both checks pass&quot;)
+        break
+else:
+    print(&quot;Stopped. No verified solution.&quot;)
+</textarea>
+<div class="runbar"><button id="run" aria-controls="stdout">Run Python</button><span id="run-status" role="status">Ready</span></div>
+<pre id="stdout" aria-live="polite">Predict which batch size will pass, then run the code.</pre></div>
+<small id="local-note">This simulation runs in your browser with <a href="https://micropython.org/">MicroPython</a>. It makes no OpenAI request and needs no key. Use Ctrl or ⌘ + Enter to run. <a href="batch.py" download>Download the script</a>.</small>
+<details class="reveal"><summary>Why does 300 MB change everything?</summary>
+<p>At 500 MB, the first attempt uses 800 MB. Halving the batch to 500 rows takes 8 minutes and 400 MB. Both limits pass.</p>
+<p>At 300 MB, the loop bounces between 500 and 250 rows. It stops after four attempts. A timeout alone wouldn’t tell you whether a solution exists, but the formulas here let you prove it.</p>
+<p>To finish in 10 minutes, you need at least 400 rows per batch. To use at most 300 MB, you need at most 375. Those ranges never overlap. The useful next move is to report the conflict, change the import method or ask which limit can move.</p>
+<div id="limits">
+<label for="memory">Explore the memory limit <output id="memory-value">300 MB</output></label>
+<input id="memory" type="range" min="200" max="800" value="300" step="20">
+<div class="bars">Time allows 400 or more rows<span><i></i></span>
+Memory allows up to <b id="max-rows">375</b> rows<span><i id="memory-bar"></i></span></div>
+<div class="range-status" role="status"></div>
+<p>Try 320 MB. A batch of 400 now works, yet our loop never tries it. An unsuccessful search and an impossible problem are different things.</p>
+</div></details>
+<p>A fixed loop follows the rule we wrote. A model can also question the rule, inspect a slow database query or ask whether the benchmark represents the real workload. Those options depend on the information and tools available to it.</p>
+</section>
+<section id="api"><div class="tag">06 <i></i> FROM CONCEPT TO API</div>
+<h2>What does the API actually control?</h2>
+<p>Here’s the same task expressed as an <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning#using-persistent-reasoning">OpenAI Responses API request</a>. We give Astra three measurements so it can check the limits without connecting to a database. A simple comparison is enough for these three rows. This small example makes the settings easy to see.</p>
+<div id="request-form"><label for="mode">Compare SDK requests</label>
+<select id="mode"><option value="persistent">Persistent reasoning</option><option value="high">High reasoning effort</option></select></div>
+<div id="mode-note" role="status">Persistence uses the hosted clock and a 24-hour deadline. The request leaves effort unset.</div>
+<div class="request"><div class="codebar"><strong>Python SDK · Run privately</strong><button id="copy-api">Copy Python</button></div>
+<pre tabindex="0"><code id="api-code">from openai import OpenAI
+
+client = OpenAI()
+response = client.responses.create(
+    model=&quot;gpt-6.3-astra&quot;,
+    background=True,
+    input=(
+        &quot;Pick a tested import batch that takes at most &quot;
+        &quot;10 minutes and uses at most 500 MB. &quot;
+        &quot;Measurements (rows, minutes, MB): &quot;
+        &quot;(1000, 4, 800), (500, 8, 400), (250, 16, 200). &quot;
+        &quot;Check both limits for every batch. &quot;
+        &quot;If none pass, say so.&quot;
+    ),
+    tools=[{&quot;type&quot;: &quot;clock&quot;}],
+    reasoning={
+        &quot;experimental&quot;: {
+            &quot;persistent&quot;: {&quot;deadline&quot;: &quot;24h&quot;}
+        }
+    },
+)
+print(response.id, response.status)
+</code></pre></div>
+<small>Run this separately with the <a href="https://developers.openai.com/api/docs/quickstart">OpenAI Python SDK</a>, model access and <code>OPENAI_API_KEY</code> in your local environment. It starts a billable request. Never paste a key into this page. <a href="api-example.py" download>Download the persistent example</a>.</small>
+<p><strong>In the persistent version, the deadline</strong> enables persistence. The beta currently accepts <code>"24h"</code>. Leave <code>effort</code> unset. <strong>The clock</strong> supplies time information. To measure a new batch, the model would need access to a test runner or fresh data from you.</p>
+<p><strong>Background mode</strong> lets you retrieve the result later. It doesn’t switch on persistence. The script prints a response ID and status. In the same Python session, use <code>client.responses.retrieve(response.id)</code> to check progress and read <code>output_text</code> on the completed response.</p>
+<p>If the deadline is exceeded, check <code>incomplete_details.reason</code> for <code>reasoning_deadline_exceeded</code>. Keep the last verified measurements distinct from any untested proposal.</p>
+</section>
+<section><div class="tag">07 <i></i> THE TRADE-OFF</div>
 <h2>Would high effort work too?</h2>
-<p>For this tiny timetable, probably. Both modes can use tools. <strong>High reasoning effort</strong> encourages more reasoning tokens to work through the problem. <strong>Persistence</strong> lets the model manage time across attempts and checks. OpenAI offers them as alternatives.</p>
-<p>Now plan journeys for a whole class, with different starting stations, walking speeds and service disruptions. Each update can break a plan you already checked. Extra time becomes valuable when the model can test those plans and act on the results.</p>
-<p>But an outdated map might still say a closed walkway is open. Another hour with that map won’t help much. A live station notice might. To decide whether persistence is worth the cost, compare successful journeys, elapsed time and token usage on the same tasks.</p>
+<p>For this tiny timetable, probably. Both modes can use tools. <strong><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning#persistent-reasoning-versus-reasoning-effort">High reasoning effort</a></strong> encourages more reasoning tokens to work through the problem. <strong>Persistence</strong> lets the model manage time across attempts and checks. OpenAI offers them as alternatives.</p>
+<p>Consider a code migration instead. One failing test can point to a compatibility issue. A repair can reveal a second failure that was hidden by the first. A longer run may help because each test changes what’s worth investigating next.</p>
+<h3>Five articles, one source</h3>
+<p>For a research report, you find five articles that support the same claim. They all cite one survey. Collecting a sixth article that cites it won’t give you an independent measurement. Checking who was left out of the survey might change the conclusion.</p>
+<p>That’s the danger of a weak check. A model can spend longer getting better at passing the wrong test.</p>
+<h3>How to tell whether it helped</h3>
+<p>Compare both modes on the same tasks with the same tools. Decide in advance how to score the outputs. For code, keep some tests out of sight until the end. For research, have someone trace the claims back to primary evidence. Then compare the proportion that passed, elapsed time and token cost. A longer answer alone tells you very little.</p>
 </section>
-<section id="practice"><div class="tag">06 <i></i> ACTIVE RECALL</div>
+<section id="practice"><div class="tag">08 <i></i> ACTIVE RECALL</div>
 <h2>Practice your understanding</h2>
-<p>Try answering from memory. You’ll get an explanation after each choice and another chance at questions you missed.</p>
+<p>Eight questions about the ideas, with new situations to reason through. Each answer comes with feedback. You can retry just the questions you missed.</p>
 <div id="quiz" class="quiz" aria-live="polite"></div>
 <noscript>Enable JavaScript to use the practice questions and timetable. The full lesson is available in the transcript.</noscript>
+<h3>Now try your own task</h3>
+<p>Finish this sentence without looking back. “I’ll know I’m done when ___. If I observe ___, I’ll change ___ and check ___ again.”</p>
+<details class="reveal"><summary>See an example from a different field</summary><p>I’ll know a translated manual is ready when a first-time reader can complete the setup. If they miss a step, I’ll revise that instruction and have a new reader try the entire setup again.</p></details>
 </section></article>
 <footer><p><strong>Source</strong> &nbsp; <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">OpenAI’s persistent reasoning guide ↗</a></p><p>This is an independent explanation. The train journey is a fictional teaching example. The video uses a synthetic version of the author’s voice.</p><a href="#top">Back to the top ↑</a></footer>
 </main></body></html>
