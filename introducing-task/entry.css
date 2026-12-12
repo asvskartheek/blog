@@ -1,0 +1,39 @@
+.intro h1{font-size:clamp(41px,7vw,92px)}
+#film{max-width:960px;margin:auto}
+#film video{aspect-ratio:16/9;object-fit:contain;object-position:center}
+video::cue{font: .84em sans-serif}
+figcaption{flex-wrap:wrap;gap:10px}
+#jump button{min-height:44px}
+[hidden]{display:none!important}
+code{font-size:.9em;overflow-wrap:anywhere}
+pre{padding:18px 20px;background:var(--ink);color:var(--paper);border-radius:6px;white-space:pre-wrap;line-height:1.45;font-size:clamp(14px,2vw,17px)}
+table{width:100%;border-collapse:collapse;font-size:clamp(15px,2.1vw,18px);margin:24px 0}
+td,th{text-align:left;padding:12px 5px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+th:first-child,td:first-child{padding-left:0}
+tr.blocked{color:var(--rust)}
+.intro em{display:block;margin-top:8px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule);margin:36px 0;gap:2rem}
+.comparison h3{font-size:26px;margin:25px 0 14px}
+.comparison p{font-size:18px;line-height:1.5}
+.comparison div+div h3{color:var(--rust)}
+.contract{display:grid;grid-template-columns:6em 1fr;gap:.6em 1em}
+.contract dt{font-weight:700;color:var(--rust)}
+.contract dd{margin:0}
+.demo{padding:26px;background:var(--ink);color:var(--paper);border-radius:8px;display:grid;grid-template-columns:170px 1fr;align-items:center;gap:30px;margin:30px 0}
+#clip{aspect-ratio:9/16;object-fit:contain;object-position:center;border-radius:5px}
+.demo h3{font-size:32px;margin:0 0 22px}
+.demo fieldset{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+.demo legend{float:none;display:block;font:16px DM;margin:0 0 12px;padding:0}
+.demo label{padding:7px 10px;font-size:16px;flex:none}
+.demo output{display:block;font-size:16px;line-height:1.5;min-height:3em;color:#9de7c0}
+.demo output.reject{color:#ffb393}
+.transcript h2 time{font:700 16px DM;letter-spacing:0;display:block;margin-bottom:10px}
+.transcript p strong{color:var(--faint)}
+@media(max-width:620px){
+ .comparison{grid-template-columns:1fr;gap:0}.comparison div+div h3{margin-top:4px}
+ .contract{grid-template-columns:1fr;gap:0}.contract dd{margin-bottom:16px}
+ .intro{margin-top:32px}.intro em{font-size:.68em;line-height:1.1}
+ .demo{grid-template-columns:1fr;gap:18px;padding:20px}.demo h3{font-size:26px;margin-bottom:15px}
+ #clip{max-width:152px;margin:auto}.demo output{min-height:0}
+ article{font-size:17px}th,td{padding:10px 3px}table{font-size:14px}pre{padding:14px 12px}figcaption{letter-spacing:.25px}
+}

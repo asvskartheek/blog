@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.130 --> 00:00:02.200
+If I give your agent a skill,
+
+00:00:02.200 --> 00:00:04.640
+it learns a way to do something.
+
+00:00:04.940 --> 00:00:06.160
+If I give it a task,
+
+00:00:06.160 --> 00:00:08.650
+can it take responsibility for the
+result?
+
+00:00:08.950 --> 00:00:11.070
+That's the idea behind Task,
+
+00:00:11.070 --> 00:00:12.980
+a new primitive for agents.
+
+00:00:13.280 --> 00:00:14.800
+I want to send you a piece of work
+
+00:00:14.800 --> 00:00:16.990
+without sending you our entire
+conversation.
+
+00:00:17.290 --> 00:00:19.160
+Take a video. I want two seconds
+
+00:00:19.160 --> 00:00:21.400
+of motion, in portrait, with no
+sound.
+
+00:00:21.700 --> 00:00:23.720
+Your agent opens the package,
+
+00:00:23.720 --> 00:00:26.530
+sets up its tools, and checks that
+it can encode video.
+
+00:00:26.830 --> 00:00:30.070
+Before it starts, I want a finish
+time.
+
+00:00:30.070 --> 00:00:33.020
+And I want a deadline it has to
+respect.
+
+00:00:33.320 --> 00:00:35.870
+The task breaks the work into steps.
+
+00:00:35.870 --> 00:00:38.710
+Each step declares what goes in and
+what comes out.
+
+00:00:39.010 --> 00:00:40.900
+Here's the part I care about most.
+
+00:00:40.900 --> 00:00:42.800
+The checks travel with the work.
+
+00:00:43.100 --> 00:00:44.800
+A video can open perfectly
+
+00:00:44.800 --> 00:00:46.650
+and still be the wrong answer.
+
+00:00:46.950 --> 00:00:49.300
+So the checker decodes the file.
+
+00:00:49.300 --> 00:00:52.740
+It looks for motion, counts the
+frames, and checks for sound.
+
+00:00:53.040 --> 00:00:55.950
+If the file is damaged, keep the
+good plan.
+
+00:00:55.950 --> 00:00:57.950
+Just render the video again.
+
+00:00:58.250 --> 00:01:00.160
+If I change only the check,
+
+00:01:00.160 --> 00:01:02.590
+run that check on the file we
+already have.
+
+00:01:02.890 --> 00:01:04.410
+That saves time.
+
+00:01:04.410 --> 00:01:08.200
+And the task records what ran, what
+passed, and how long it took.
+
+00:01:08.500 --> 00:01:11.750
+We tried this with a fresh agent on
+a remote computer.
+
+00:01:11.750 --> 00:01:15.330
+It made the clip and verified all
+forty eight frames.
+
+00:01:15.630 --> 00:01:17.850
+Now imagine a whole team sharing
+tasks,
+
+00:01:17.850 --> 00:01:20.380
+each one with its own definition of
+done.
+
+00:01:20.680 --> 00:01:22.810
+Which task would you trust another
+agent
+
+00:01:22.810 --> 00:01:24.070
+to take over tomorrow?

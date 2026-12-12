@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducing Task, a new primitive for agents · Kartheek Akella</title>
+<meta name="description" content="A skill teaches an agent how to do a job. A Task lets you hand that job to another agent with its inputs, checks, time limits and definition of done.">
+<meta name="theme-color" content="#faf7ef"><meta property="og:type" content="article">
+<meta property="og:title" content="Introducing Task, a new primitive for agents"><meta property="og:description" content="A skill teaches an agent how to do a job. A Task lets you hand that job to another agent with its inputs, checks, time limits and definition of done.">
+<meta property="og:image" content="https://asvskartheek.github.io/blog/introducing-task/poster.jpg">
+<meta property="og:image:alt" content="Introducing Task, a portable piece of work for agents.">
+<meta property="article:published_time" content="2026-12-13T00:00:00+05:30">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Field Notes">
+<link rel="canonical" href="https://asvskartheek.github.io/blog/introducing-task/">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="entry.css"><script defer src="entry.js"></script>
+<link rel="icon" href="../mark.svg"></head><body id="top">
+<a class="skip" href="#article">Skip to article</a>
+<header><a class="brand" href="../"><img src="../mark.svg" alt="" width="32" height="32">Kartheek Akella</a>
+<nav><a href="#film">Watch</a><a href="#try">Try it</a><a href="#share">Get a Task ↓</a></nav></header>
+<main>
+<div class="intro">
+<h1>Introducing Task<em>A new primitive for agents</em></h1>
+<p>What if I could send your agent a job the way I send you a file? It would know what to make, when to stop and how to prove the result was right.</p></div>
+<figure id="film">
+<div class="cinema"><video controls playsinline preload="metadata" poster="poster.svg" aria-label="Introducing Task" aria-describedby="film-links">
+<source src="task.mp4" type="video/mp4">
+<track kind="captions" src="task.vtt" srclang="en" label="English">
+<track kind="chapters" src="sections.vtt" srclang="en" label="Chapters">
+<a href="task.mp4">Download the video</a></video></div>
+<figcaption id="film-links"><a href="task.mp4" download>Download MP4 · 1:24</a><a href="transcript.html">Read transcript ↗</a></figcaption>
+<details class="chapters" hidden><summary>Jump to a chapter</summary><div id="jump">
+<button type="button" data-at="0.0"><time datetime="PT0.0S">0:00</time>From skill to Task</button>
+<button type="button" data-at="17.16"><time datetime="PT17.16S">0:17</time>A new machine</button>
+<button type="button" data-at="26.7"><time datetime="PT26.7S">0:26</time>Time and contracts</button>
+<button type="button" data-at="38.88"><time datetime="PT38.88S">0:38</time>Checks that travel</button>
+<button type="button" data-at="52.91"><time datetime="PT52.91S">0:52</time>Repair and reuse</button>
+<button type="button" data-at="68.37004166666667"><time datetime="PT68.37004166666667S">1:08</time>A fresh agent tries it</button>
+</div></details>
+</figure>
+<article id="article">
+<section>
+<h2>The part I kept doing myself</h2>
+<p>I built a video factory and gave my agent skills for the individual jobs. Then I found myself doing the same work on every run. I’d ask how much longer it would take. I’d check whether it used my voice. I’d look at the pictures and ask why so many of them were missing.</p>
+<p>One reel spent about sixteen minutes getting made. Only at the end did we discover that just over half the scenes had a picture. We could have counted them before paying for narration and rendering.</p>
+<p>I was still the one holding the workflow together. <strong>When I hand a job to another agent, I want the definition of done to travel with it.</strong></p>
+<p>I’m proposing <strong>Task</strong> as a new primitive for agents. It’s a portable, executable contract for one outcome. I can put it in a folder, version it, send it to you and ask your agent to run it on a computer I’ve never seen.</p>
+</section>
+<section>
+<h2>What does a Task add to a skill?</h2>
+<p>A skill is a good place to teach an agent how to edit a video. It can include excellent scripts and tests. My question is whether the next agent has to discover which tests matter, remember when to run them and decide what a failure means.</p>
+<p>With a Task, the author makes those decisions once. A runner enforces them on every invocation. A skill can still be the way the agent does a step.</p>
+<div class="comparison">
+<div><h3>Give an agent a skill</h3><p>“Here’s how I make a vertical video. Use the guide to make a two-second sunset.”</p></div>
+<div><h3>Give an agent a Task</h3><p>“Run <code>create-video</code> with <code>dusk</code> and <code>2</code>. Return the clip only if it passes.”</p></div>
+</div>
+<p>In the second case I can swap the agent without renegotiating what counts as success. Open the <a href="https://github.com/asvskartheek/asvs-tasks/blob/c4b356b48e8cebbd22817fa9960a9dfff6078d9b/create-video/task.yaml">actual contract</a> and you can see who owns each decision.</p>
+<dl class="contract">
+<dt>Input</dt><dd>Choose a palette and a duration of one to eight whole seconds. Reject extra fields.</dd>
+<dt>Work</dt><dd>Make a scene plan. Verify it. Give that plan to the renderer.</dd>
+<dt>Output</dt><dd>A silent portrait MP4 at 360 × 640 and 24 frames per second.</dd>
+<dt>Checks</dt><dd>Decode the file, count frames, look for motion and check the audio streams.</dd>
+<dt>Limits</dt><dd>Two attempts per step. A 30-second execution deadline after setup.</dd>
+<dt>Evidence</dt><dd>Record what ran, how long it took, what passed and a fingerprint of the exact output.</dd>
+</dl>
+</section>
+<section id="try">
+<h2>I sent it to a fresh agent</h2>
+<p>The agent had no access to my conversation. It got a ZIP, a request for a two-second dusk scene and access to a fresh Linux machine. The package set up its dependencies and tested the video encoder. Here’s what came back.</p>
+<div class="demo">
+<video id="clip" src="dusk.mp4" muted playsinline loop controls preload="auto" aria-label="The actual two-second silent sunset made by the remote agent"></video>
+<div><h3>Would you accept this file?</h3>
+<fieldset id="duration"><legend>Requested duration</legend>
+<label><input type="radio" name="seconds" value="1">1 s</label>
+<label><input type="radio" name="seconds" value="2" checked>2 s</label>
+<label><input type="radio" name="seconds" value="3">3 s</label></fieldset>
+<output id="outcome" aria-live="polite">48 frames required. 48 delivered.</output>
+</div></div>
+<p>That’s a live comparison against the same clip. Change the requested duration and a perfectly playable file becomes the wrong answer. The full <a href="https://github.com/asvskartheek/asvs-tasks/blob/c4b356b48e8cebbd22817fa9960a9dfff6078d9b/create-video/check_video.py">Python check</a> also inspects the codec, dimensions, motion and silence.</p>
+<table aria-label="Single remote trial, times in seconds">
+<thead><tr><th scope="col">Operation</th><th scope="col">Inside runner</th><th scope="col">Remote call</th></tr></thead>
+<tbody><tr><th scope="row">Onboard</th><td>0.12 s</td><td>4.96 s</td></tr>
+<tr><th scope="row">Make and verify</th><td>0.51 s</td><td>1.52 s</td></tr>
+<tr><th scope="row">Repeat</th><td>0.004 s</td><td>1.55 s</td></tr></tbody></table>
+<p>The last row surprised me. The runner reused both verified steps in milliseconds. The remote call still took a second and a half. If I’m waiting for the answer, that second and a half counts.</p>
+<p>These are <a href="trial.json">measurements from one prototype run</a>. Installation is included in the onboarding call. Transferring the package and retrieving the clip took another 3.11 and 2.81 seconds respectively. <a href="dusk.mp4" download>Download the original clip</a>.</p>
+</section>
+<section>
+<h2>What changes when checks travel?</h2>
+<p><strong>I can change my mind cheaply.</strong> If the video is damaged, the runner keeps the verified plan and remakes the video. If I edit only a check, it tests the existing file again. A failed recheck leaves the file on disk but removes it from the list the agent can deliver.</p>
+<details class="reveal" id="replay"><summary>See the four-run experiment</summary>
+<p>I packed the <a href="https://github.com/asvskartheek/asvs-tasks/tree/e2a35c7e3474476c0e6e5f0f0603801f9aa8c7ed/summarize">word-count example</a> and gave it two lines with no trailing newline. The worker wrote a 24-byte file. On run three I made the verifier count newline characters. One break between two lines was enough to expose the bug.</p>
+<table><thead><tr><th>Run</th><th>Change</th><th>Step event</th></tr></thead><tbody>
+<tr><td>1</td><td>First request</td><td>passed</td></tr>
+<tr><td>2</td><td>Same request</td><td>reused</td></tr>
+<tr><td>3</td><td>Faulty check</td><td>check_failed</td></tr>
+<tr><td>4</td><td>Fixed check</td><td>rechecked</td></tr>
+</tbody></table>
+<p>One worker execution. Four decisions. <a href="runs.json">Inspect the records</a> or <a href="replay.py" download>download the replay</a> and run it against a clone of the repository with Python and PyYAML installed. The script uses the original prototype commit.</p></details>
+<p><strong>I can put a clock on the work.</strong> Before a run, the current prototype estimates a finish time and shows a deadline. It updates the estimate as steps finish and records how far off it was. A first estimate comes from the author. Later estimates use local timings for comparable work. A prediction can slip. A deadline tells the runner when to stop.</p>
+<p><strong>Every mistake can improve the next handoff.</strong> In my factory a caption was too long for one platform. The first time, I had to intervene after the video was already attached. Now a length check runs before I’m asked to publish. Every future run gets that lesson, even if I switch agents.</p>
+</section>
+<section>
+<h2>What I want to share next</h2>
+<p>Imagine a researcher handing an editor a verified brief. The editor’s Task accepts that brief as input and produces a script. The video Task accepts the script. Each author can improve one part without teaching everyone else how to do their job.</p>
+<p><strong>One person’s correction can become a test for every agent that gets the next version.</strong> If I reject a video because the captions cover a face, we can add that example to the Task. A future version could catch the same problem before rendering the next hundred videos. I can send that improvement to everyone using the Task.
+</p><p>I’d start with code for things we can count, a small decision model for a question like “Does the picture match this scene?”, then an agent for open-ended review. A person makes the calls that need authority. In my factory, even a perfect video still needs my go-ahead to publish.</p><p>I also want two scorecards. One tells me how long the work took, how much it cost and how many times we tried. The other tells me whether it worked. For a video, that means comparing our prediction about the opening with how long people actually watched.</p>
+<p>The public prototype today runs ordered Python steps and code checks. It has two examples, a packer, deadlines, retries and timing records. The model and human review steps live in my video factory. They haven’t moved into the portable runner yet.</p>
+</section>
+<section id="share">
+<h2>Give one to your agent</h2>
+<p>Download <a href="create-video.zip" download>create-video.zip</a> or <a href="summarize.zip" download>summarize.zip</a>. Each contains its own runner. Unpack the ZIP in a fresh directory on macOS or Linux with Python 3.10–3.13, venv and access to the package index. Review the code before running it. The scripts run with your account permissions.</p>
+<pre><code>sh task onboard
+sh task estimate example.json
+sh task run example.json</code></pre>
+<p>Or attach the video ZIP to a fresh chat with an agent that can run code. Here’s the whole request I’d give it.</p>
+<blockquote>Make a two-second silent dusk clip. Tell me when you expect to finish. Deliver the verified video and tell me which steps you can reuse if I ask again.</blockquote>
+<p>Then try packaging a job you keep explaining to people. Start with the question I wish I’d asked on my first reel. <em>What would I check before accepting this from someone else?</em></p>
+<p><a href="https://github.com/asvskartheek/asvs-tasks">Explore asvs-tasks on GitHub ↗</a> · <a href="SHA256SUMS.txt">Package checksums</a></p>
+</section>
+</article>
+<footer><p>The explainer uses my Pocket TTS voice clone. The short silent sunset is the actual output of the portable Task.</p>
+<a href="#top">Back to the top ↑</a></footer></main></body></html>

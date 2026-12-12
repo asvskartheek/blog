@@ -1,0 +1,133 @@
+{
+  "request": {
+    "seconds": 2,
+    "palette": "dusk"
+  },
+  "calls": [
+    {
+      "name": "transfer",
+      "seconds": 3.105,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "name": "onboard",
+      "seconds": 4.959,
+      "exit": 0,
+      "stderr": "",
+      "response": {
+        "status": "ready",
+        "contract": {
+          "id": "create-video",
+          "version": "0.2.0",
+          "probe": "probe.py",
+          "description": "Render a silent vertical motion study from a three-color palette.",
+          "inputs": {
+            "seconds": {
+              "type": "integer",
+              "min": 1,
+              "max": 8
+            },
+            "palette": {
+              "type": "string",
+              "choices": [
+                "dusk",
+                "lagoon"
+              ]
+            }
+          },
+          "budget": {
+            "seconds": 30,
+            "attempts": 2
+          },
+          "steps": [
+            {
+              "id": "plan",
+              "needs": [],
+              "worker": "plan.py",
+              "output": "scene.json",
+              "verify": "check_scene.py",
+              "timeout": 3
+            },
+            {
+              "id": "render",
+              "needs": [
+                "plan"
+              ],
+              "worker": "render.py",
+              "output": "film.mp4",
+              "verify": "check_video.py",
+              "timeout": 12
+            }
+          ]
+        },
+        "probe": "H.264 encoder available",
+        "wall_s": 0.1246
+      }
+    },
+    {
+      "name": "first",
+      "seconds": 1.52,
+      "exit": 0,
+      "stderr": "",
+      "response": {
+        "status": "passed",
+        "events": [
+          {
+            "step": "plan",
+            "attempt": 1,
+            "status": "passed",
+            "evidence": "48 frames",
+            "sha256": "d2a1c265333d7559dedd817bab3c34ef6d991257a23e95e6af140b483d470909",
+            "bytes": 89,
+            "seconds": 0.0668,
+            "child_cpu_s": 0.06
+          },
+          {
+            "step": "render",
+            "attempt": 1,
+            "status": "passed",
+            "evidence": "Decoded 48 frames, silent, 360x640, 24 fps",
+            "sha256": "18db23b9579e591adced38780a10d418de66072e0699d12e8fce63d8f32376a6",
+            "bytes": 40191,
+            "seconds": 0.4387,
+            "child_cpu_s": 0.39
+          }
+        ],
+        "wall_s": 0.5093
+      }
+    },
+    {
+      "name": "repeat",
+      "seconds": 1.548,
+      "exit": 0,
+      "stderr": "",
+      "response": {
+        "status": "passed",
+        "events": [
+          {
+            "step": "plan",
+            "status": "reused",
+            "sha256": "d2a1c265333d7559dedd817bab3c34ef6d991257a23e95e6af140b483d470909"
+          },
+          {
+            "step": "render",
+            "status": "reused",
+            "sha256": "18db23b9579e591adced38780a10d418de66072e0699d12e8fce63d8f32376a6"
+          }
+        ],
+        "wall_s": 0.0035
+      }
+    },
+    {
+      "name": "return",
+      "seconds": 2.809,
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "returned_sha256": "18db23b9579e591adced38780a10d418de66072e0699d12e8fce63d8f32376a6",
+  "reuse_verified": true,
+  "terminated": true,
+  "scope": "One fresh-agent trial with the pre-ETA prototype. Remote call seconds include orchestration. Runner seconds exclude installation. Host-specific paths and identifiers omitted."
+}

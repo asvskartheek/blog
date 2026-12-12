@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcript · Introducing Task, a new primitive for agents</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="entry.css">
+<link rel="canonical" href="https://asvskartheek.github.io/blog/introducing-task/transcript.html"><link rel="icon" href="../mark.svg"></head>
+<body><main><article class="transcript"><header><a href="./">← Back to the essay</a><a href="task.vtt">Captions</a></header>
+<h1>Introducing Task</h1><div class="tag">Video transcript · 1:24</div>
+<h2><time datetime="PT0.0S">0:00</time>From skill to Task</h2>
+<p>If I give your agent a skill, it learns a way to do something. If I give it a task, can it take responsibility for the result? That&#x27;s the idea behind Task, a new primitive for agents. I want to send you a piece of work without sending you our entire conversation.</p>
+<p><strong>On screen</strong> &nbsp; A sheet labeled Skill points toward an agent on a laptop. It describes how to do the work. A gold Task packet opens to reveal a checklist. What must pass? Introducing Task. The packet sits between agents on two different computers. The packet crosses to the laptop while the conversation stays on the first computer.</p>
+<h2><time datetime="PT17.16S">0:17</time>A new machine</h2>
+<p>Take a video. I want two seconds of motion, in portrait, with no sound. Your agent opens the package, sets up its tools, and checks that it can encode video.</p>
+<p><strong>On screen</strong> &nbsp; A dusk animation plays beside the requirements for a silent, two-second video at 360 by 640 pixels. The command sh task onboard opens the package, installs tools and confirms the encoder is ready.</p>
+<h2><time datetime="PT26.7S">0:26</time>Time and contracts</h2>
+<p>Before it starts, I want a finish time. And I want a deadline it has to respect. The task breaks the work into steps. Each step declares what goes in and what comes out.</p>
+<p><strong>On screen</strong> &nbsp; The command sh task estimate example.json marks the expected finish and the hard deadline separately on a timeline. The command sh task run example.json sends the two-second dusk request through a scene plan to a silent MP4.</p>
+<h2><time datetime="PT38.88S">0:38</time>Checks that travel</h2>
+<p>Here&#x27;s the part I care about most. The checks travel with the work. A video can open perfectly and still be the wrong answer. So the checker decodes the file. It looks for motion, counts the frames, and checks for sound.</p>
+<p><strong>On screen</strong> &nbsp; The packet carries checks for motion, 48 frames and silence to the other computer. A frozen sunset opens successfully but fails the motion check. The checker decodes the moving sunset, counts 48 frames and confirms there is no audio track.</p>
+<h2><time datetime="PT52.91S">0:52</time>Repair and reuse</h2>
+<p>If the file is damaged, keep the good plan. Just render the video again. If I change only the check, run that check on the file we already have. That saves time. And the task records what ran, what passed, and how long it took.</p>
+<p><strong>On screen</strong> &nbsp; A damaged video is rendered again from the saved plan and passes verification. With a new check, the agent reuses both the plan and video and runs only the check again. The run record shows the plan and render passed. Generation took 0.51 seconds.</p>
+<h2><time datetime="PT68.37004166666667S">1:08</time>A fresh agent tries it</h2>
+<p>We tried this with a fresh agent on a remote computer. It made the clip and verified all forty eight frames. Now imagine a whole team sharing tasks, each one with its own definition of done. Which task would you trust another agent to take over tomorrow?</p>
+<p><strong>On screen</strong> &nbsp; A fresh remote agent took 4.96 seconds for setup including the call. It generated the silent 360 by 640 clip in 0.51 seconds and verified 48 frames at 24 frames per second. Three agents receive separate packets for a video, a report and a chart, each with its own checks. A Task packet hangs between two computers above the repository name asvskartheek/asvs-tasks.</p>
+<p><a href="./#film">Watch the video ↑</a></p></article></main></body></html>
