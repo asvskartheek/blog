@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Kartheek Akella · Field Notes</title>
+    <link>https://asvskartheek.github.io/blog/</link>
+    <description>Interactive essays by Kartheek Akella</description>
+    <item>
+      <title>Persistent reasoning and the train you almost caught</title>
+      <link>https://asvskartheek.github.io/blog/persistent-reasoning/</link>
+      <guid>https://asvskartheek.github.io/blog/persistent-reasoning/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0530</pubDate>
+      <description>A four-minute connection, a six-minute walk and a better way to ask the next question. Explore OpenAI’s persistent reasoning mode with a timetable you can change.</description>
+    </item>
+  </channel>
+</rss>

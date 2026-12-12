@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persistent reasoning and the train you almost caught · Kartheek Akella</title>
+<meta name="description" content="Explore OpenAI’s persistent reasoning mode through a train connection. Change the timetable, test your plan and practice six questions.">
+<meta name="theme-color" content="#faf7ef"><meta property="og:type" content="article">
+<meta property="og:title" content="Persistent reasoning and the train you almost caught">
+<meta property="og:image" content="https://asvskartheek.github.io/blog/persistent-reasoning/poster.jpg">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Field Notes"><link rel="canonical" href="https://asvskartheek.github.io/blog/persistent-reasoning/">
+<link rel="stylesheet" href="../style.css"><script defer src="lesson.js"></script>
+<link rel="icon" href="../mark.svg"></head><body id="top">
+<a class="skip" href="#article">Skip to lesson</a>
+<header><a class="brand" href="../"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#b83920"/><path d="M6 24L16 12h5L11 24m3 0 10-12h5L19 24m3 0 8-9 3 4-5 5M8 28h20" fill="#fff5df" stroke="#fff5df" stroke-width="1.5"/></svg>Kartheek Akella</a>
+<nav><a href="#film">Watch</a><a href="#experiment">Experiment</a><a href="#practice">Practice ↘</a></nav></header>
+<main>
+<div class="intro"><div class="tag">AI FIELD NOTES <i></i> 01</div>
+<h1>Persistent reasoning <br><em>and the train you almost caught</em></h1>
+<p>OpenAI’s new reasoning mode gives a model time to test a plan, discover where it breaks and try again. A four-minute connection shows why that matters.</p></div>
+<figure id="film">
+<div class="cinema"><video controls playsinline preload="none" poster="poster.svg" aria-label="Persistent reasoning explained through a missed train"><source src="lesson.mp4" type="video/mp4"><track kind="chapters" src="chapters.vtt" srclang="en" label="Lesson chapters"><a href="lesson.mp4">Download the video</a></video>
+<button id="play" hidden><span>▶︎</span> Watch the lesson <small>7:19</small></button></div>
+<figcaption><span>THE MISSED TRAIN &nbsp; / &nbsp; Narrated lesson</span><a href="transcript.html">Read transcript ↗</a></figcaption>
+<details class="chapters"><summary>Jump to a chapter</summary><div id="jump"></div></details>
+</figure>
+<article id="article">
+<section><div class="tag">01 <i></i> THE PROBLEM</div>
+<h2>Would you take this train?</h2>
+<p>You have an exam at 10. Your exam hall is right beside Campus Station. You want to be there by <strong>9:50</strong>, with ten minutes to settle in.</p>
+<p>You ask an AI for a route. It picks a blue train that reaches Central at 9:20 and a green train that leaves at 9:24. You’ll arrive at Campus at 9:40. Plenty of time.</p>
+<p>Before you leave home, what’s the one thing you’d want to know?</p>
+<details class="reveal"><summary>Check the station map</summary><p>The platforms are a <strong>six-minute walk</strong> apart. When you reach the second platform at 9:26, your train has been gone for two minutes.</p></details>
+<p>That’s a useful failure. Now you can ask a much sharper question. <em>Which blue train gets me to Central by 9:18?</em></p>
+</section>
+<section id="experiment"><div class="tag">02 <i></i> THE EXPERIMENT</div>
+<h2>Can you repair the route?</h2>
+<p>Try taking the later green train first. Then see if you can meet both conditions by changing the first leg. Assume you can board right up to departure.</p>
+<div class="lab">
+<div class="labtop"><strong>Central Station</strong><span>Goal &nbsp; ≤ 9:50</span></div>
+<fieldset><legend>Blue train arrives</legend><label><input type="radio" name="blue" value="15">9:15</label><label><input type="radio" name="blue" value="20" checked>9:20</label></fieldset>
+<fieldset><legend>Green train leaves</legend><label><input type="radio" name="green" value="24" checked>9:24</label><label><input type="radio" name="green" value="30">9:30</label></fieldset>
+<label class="walk" for="walk">Walk between platforms <output id="mins">6 min</output></label>
+<input type="range" min="2" max="12" step="1" id="walk" value="6">
+<div class="timeline" aria-hidden="true"><div class="rail"></div><div id="path"><span id="ready"></span></div><div id="dep"><span></span></div></div>
+<div aria-live="polite" id="result"></div>
+<div class="actions"><button id="repair">Show the next change</button><button id="reset">Reset</button></div>
+</div>
+<p>The 9:30 train solves the transfer problem. It also gets you to Campus at 9:52. A repair can pass the test you’re looking at while quietly failing another one.</p>
+<p>Work backwards instead. To board at 9:24 after six minutes on foot, arrive by 9:18. The 9:15 train gives you three minutes on the platform and gets you to Campus at 9:40. Both checks pass.</p>
+</section>
+<section><div class="tag">03 <i></i> THE IDEA</div>
+<h2>What persists?</h2>
+<p>The goal stays in view as the model works through several attempts. In OpenAI’s beta <strong>persistent reasoning</strong> mode, GPT-6.3 Astra can manage its time across tool calls and use what it discovers to revise its approach.</p>
+<p>Think about the difference between asking for “another route” and asking for “a train that reaches Central by 9:18.” The second question carries forward the evidence that made the first plan fail.</p>
+<blockquote>The most useful thing a failed attempt can give you is a better next question.</blockquote>
+<p>That continuity lasts within the task. It doesn’t mean the model retrains itself on your commute or remembers you forever.</p>
+</section>
+<section><div class="tag">04 <i></i> UNDER THE HOOD</div>
+<h2>How does the next attempt know?</h2>
+<p>Picture a notebook shared by a model and a trip planner. Here’s a simplified example of what the system needs to keep track of. Step through it and see what each entry adds.</p>
+<div class="notebook"><ol id="history"><li><strong>Goal</strong>Reach Campus by 9:50.</li>
+<li><strong>Timetable</strong>Arrive at Central at 9:20. Depart at 9:24.</li>
+<li><strong>Map request · 17</strong>How long does it take to change platforms?</li>
+<li><strong>Map result · 17</strong>Six minutes. The shared number connects the result to the request.</li>
+<li><strong>Check</strong>9:20 + 6 minutes = 9:26. The connection fails.</li>
+<li><strong>Revised search</strong>Find arrivals by 9:18. Test the whole journey again.</li></ol>
+<div class="actions"><button id="next">Next entry →</button><span id="count" aria-live="polite"></span></div></div>
+<p>The history preserves the order of the task, tool requests and results. A system can reference stored history or replay it in order, including encrypted reasoning items. This notebook illustrates the observable workflow. OpenAI’s guide leaves the internal training recipe unspecified.</p>
+<h3>There are two clocks</h3>
+<p>9:50 is <em>your</em> constraint. The model has a separate deadline for working on the task. The beta mode gives it up to 24 hours. It can finish earlier.</p>
+<p>Imagine a slow tool takes three hours. That leaves 21 hours if nothing else took time. Queue time counts too. A new tool result or a correction you send mid-task keeps the original cutoff. If another step is needed after time runs out, the task can end incomplete.</p>
+</section>
+<section><div class="tag">05 <i></i> THE TRADE-OFF</div>
+<h2>Would high effort work too?</h2>
+<p>For this tiny timetable, probably. Both modes can use tools. <strong>High reasoning effort</strong> encourages more reasoning tokens to work through the problem. <strong>Persistence</strong> lets the model manage time across attempts and checks. OpenAI offers them as alternatives.</p>
+<p>Now plan journeys for a whole class, with different starting stations, walking speeds and service disruptions. Each update can break a plan you already checked. Extra time becomes valuable when the model can test those plans and act on the results.</p>
+<p>But an outdated map might still say a closed walkway is open. Another hour with that map won’t help much. A live station notice might. To decide whether persistence is worth the cost, compare successful journeys, elapsed time and token usage on the same tasks.</p>
+</section>
+<section id="practice"><div class="tag">06 <i></i> ACTIVE RECALL</div>
+<h2>Practice your understanding</h2>
+<p>Try answering from memory. You’ll get an explanation after each choice and another chance at questions you missed.</p>
+<div id="quiz" class="quiz" aria-live="polite"></div>
+<noscript>Enable JavaScript to use the practice questions and timetable. The full lesson is available in the transcript.</noscript>
+</section></article>
+<footer><p><strong>Source</strong> &nbsp; <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">OpenAI’s persistent reasoning guide ↗</a></p><p>This is an independent explanation. The train journey is a fictional teaching example. The video uses a synthetic version of the author’s voice.</p><a href="#top">Back to the top ↑</a></footer>
+</main></body></html>
