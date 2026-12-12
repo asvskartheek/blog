@@ -1,0 +1,55 @@
+{
+  "commit": "e2a35c7e3474476c0e6e5f0f0603801f9aa8c7ed",
+  "package": "cb275e7d3a2d30862d090ea14f73e870f6fd9fdb305c5c52603123e9151e6346",
+  "request": {
+    "text": "one two\nthree"
+  },
+  "output": {
+    "words": 3,
+    "lines": 2
+  },
+  "bytes": 24,
+  "sha256": "1eaf93b913a2815d073fc0ea34df85d9ecb44864f55cb0f03e63fc3fcaac74de",
+  "runs": [
+    {
+      "expression": "len(text.splitlines())",
+      "check": "fbc4cc98d52dd83ea4fea1b96f4c1c61f71cf2a7235217ee4b4981372d8a7b57",
+      "saved_check": "fbc4cc98d52dd83ea4fea1b96f4c1c61f71cf2a7235217ee4b4981372d8a7b57",
+      "event": "passed",
+      "status": "passed",
+      "exit": 0,
+      "returned": true,
+      "detail": "{'words': 3, 'lines': 2}"
+    },
+    {
+      "expression": "len(text.splitlines())",
+      "check": "fbc4cc98d52dd83ea4fea1b96f4c1c61f71cf2a7235217ee4b4981372d8a7b57",
+      "saved_check": "fbc4cc98d52dd83ea4fea1b96f4c1c61f71cf2a7235217ee4b4981372d8a7b57",
+      "event": "reused",
+      "status": "passed",
+      "exit": 0,
+      "returned": true,
+      "detail": null
+    },
+    {
+      "expression": "text.count(\"\\n\")",
+      "check": "7b3d5ebbcc8f21650aff1d6f835c3ad740e576de853d3077ca9d2a423208fbcf",
+      "saved_check": "fbc4cc98d52dd83ea4fea1b96f4c1c61f71cf2a7235217ee4b4981372d8a7b57",
+      "event": "check_failed",
+      "status": "blocked",
+      "exit": 3,
+      "returned": false,
+      "detail": "check_counts.py exited 1: Expected {'words': 3, 'lines': 1}"
+    },
+    {
+      "expression": "len(text.splitlines(keepends=True))",
+      "check": "3db04c24bce0c9292419be103494a3f2afb5d0b81526e84bfb6dcb066bcc3efe",
+      "saved_check": "3db04c24bce0c9292419be103494a3f2afb5d0b81526e84bfb6dcb066bcc3efe",
+      "event": "rechecked",
+      "status": "passed",
+      "exit": 0,
+      "returned": true,
+      "detail": "{'words': 3, 'lines': 2}"
+    }
+  ]
+}

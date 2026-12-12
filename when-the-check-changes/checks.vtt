@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.060
+Can a file pass a check,
+
+00:00:02.060 --> 00:00:04.480
+then fail without
+changing a single byte?
+
+00:00:05.150 --> 00:00:06.900
+A fresh agent unpacks a task
+
+00:00:06.900 --> 00:00:08.730
+that counts words and lines.
+
+00:00:09.180 --> 00:00:10.820
+The first line says one two,
+
+00:00:10.820 --> 00:00:12.420
+and the second says three.
+
+00:00:12.970 --> 00:00:14.510
+The worker counts three words
+
+00:00:14.510 --> 00:00:15.870
+and two lines.
+
+00:00:16.340 --> 00:00:17.700
+A separate check agrees,
+
+00:00:17.700 --> 00:00:20.200
+so the runner saves the file
+and its fingerprint.
+
+00:00:20.740 --> 00:00:21.840
+Repeat the request,
+
+00:00:21.840 --> 00:00:23.490
+and the fingerprint matches.
+
+00:00:24.160 --> 00:00:25.950
+With the check
+unchanged, the runner
+
+00:00:25.950 --> 00:00:28.060
+reuses the file without
+counting again.
+
+00:00:28.570 --> 00:00:30.350
+Now I change just the check
+
+00:00:30.350 --> 00:00:32.630
+to count line breaks as lines.
+
+00:00:33.140 --> 00:00:34.320
+There’s only one break,
+
+00:00:34.320 --> 00:00:36.960
+so the new check rejects the
+saved count of two.
+
+00:00:37.640 --> 00:00:39.080
+The file is still there,
+
+00:00:39.080 --> 00:00:41.210
+but the agent gets no
+output to deliver.
+
+00:00:41.380 --> 00:00:43.450
+I fix the check to
+include the last line,
+
+00:00:43.450 --> 00:00:44.980
+even without a final break.
+
+00:00:45.630 --> 00:00:47.030
+The same file passes,
+
+00:00:47.030 --> 00:00:48.990
+without another run of the worker.

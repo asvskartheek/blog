@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcript · The file passed. Why is it blocked now?</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="entry.css">
+<link rel="canonical" href="https://asvskartheek.github.io/blog/when-the-check-changes/transcript.html"><link rel="icon" href="../mark.svg"></head>
+<body><main><article class="transcript"><header><a href="./">← Back to the essay</a><a href="checks.vtt">Captions</a></header>
+<h1>The file passed. Why is it blocked now?</h1><div class="tag">Video transcript · 0:49</div>
+<h2><time datetime="PT0.0S">0:00</time>The handoff</h2>
+<p>Can a file pass a check, then fail without changing a single byte? A fresh agent unpacks a task that counts words and lines. The first line says one two, and the second says three.</p>
+<p><strong>On screen</strong> &nbsp; The agent opens summarize.zip (SHA-256 prefix cb275e7d). The request contains “one two” on the first line and “three” on the second, with no trailing newline.</p>
+<h2><time datetime="PT12.59S">0:12</time>The first count</h2>
+<p>The worker counts three words and two lines. A separate check agrees, so the runner saves the file and its fingerprint.</p>
+<p><strong>On screen</strong> &nbsp; count.py writes counts.json. The step passes under check_counts.py. The output is 24 bytes and its SHA-256 starts with 1eaf93b9.</p>
+<h2><time datetime="PT20.37S">0:20</time>Verified reuse</h2>
+<p>Repeat the request, and the fingerprint matches. With the check unchanged, the runner reuses the file without counting again.</p>
+<p><strong>On screen</strong> &nbsp; Both file fingerprints read 1eaf93b9. The check still starts with fbc4cc. The step reports reused and the run passes.</p>
+<h2><time datetime="PT28.23S">0:28</time>One break, two lines</h2>
+<p>Now I change just the check to count line breaks as lines. There’s only one break, so the new check rejects the saved count of two. The file is still there, but the agent gets no output to deliver.</p>
+<p><strong>On screen</strong> &nbsp; The edited check (7b3d5e) expects one line. The step reports check_failed. The run is blocked with exit code 3 and no outputs field.</p>
+<h2><time datetime="PT41.38S">0:41</time>Recovery</h2>
+<p>I fix the check to include the last line, even without a final break. The same file passes, without another run of the worker.</p>
+<p><strong>On screen</strong> &nbsp; The fixed check (3db04c) counts the last line. The step reports rechecked and the run passes. The file still has fingerprint 1eaf93b9.</p>
+<p><a href="./#film">Watch the video ↑</a></p></article></main></body></html>

@@ -1,5 +1,14 @@
 [
   {
+    "slug": "when-the-check-changes",
+    "title": "The file passed. Why is it blocked now?",
+    "date": "2026-12-13",
+    "topic": "AI",
+    "summary": "A fresh agent gets a portable counting task. Follow one 24-byte file through four runs and try the one-line change that fooled the check.",
+    "alt": "A magnifier picks out the single line break between “one two” and “three” on a sheet stamped with a check and a cross.",
+    "format": "Interactive example · Python replay · 0:49 video"
+  },
+  {
     "slug": "persistent-reasoning",
     "title": "Persistent reasoning and the train you almost caught",
     "date": "2026-12-13",
