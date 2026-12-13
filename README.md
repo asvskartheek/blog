@@ -9,6 +9,7 @@ Run `python3 -m http.server 8000` from the repository root to preview the text a
 ## Entries
 
 <!-- entries:start -->
+- [What made the Geminids?](https://asvskartheek.github.io/blog/geminids/)
 - [Introducing Task, a new primitive for agents](https://asvskartheek.github.io/blog/introducing-task/)
 - [Persistent reasoning and the train you almost caught](https://asvskartheek.github.io/blog/persistent-reasoning/)
 <!-- entries:end -->

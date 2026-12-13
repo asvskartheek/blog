@@ -1,5 +1,14 @@
 [
   {
+    "slug": "geminids",
+    "title": "What made the Geminids?",
+    "date": "2026-12-13",
+    "topic": "Astronomy",
+    "summary": "I made Orion’s Belt my x-axis so I could describe one meteor. By the time I came downstairs I wanted to simulate the whole shower.",
+    "alt": "Two slender meteor trails above the domes and rooftops of Hyderabad.",
+    "format": "Interactive essay · 3D orbits · 16 tests"
+  },
+  {
     "slug": "introducing-task",
     "title": "Introducing Task, a new primitive for agents",
     "date": "2026-12-13",

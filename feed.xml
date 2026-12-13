@@ -5,6 +5,13 @@
     <link>https://asvskartheek.github.io/blog/</link>
     <description>Interactive essays by Kartheek Akella</description>
     <item>
+      <title>What made the Geminids?</title>
+      <link>https://asvskartheek.github.io/blog/geminids/</link>
+      <guid>https://asvskartheek.github.io/blog/geminids/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0530</pubDate>
+      <description>I made Orion’s Belt my x-axis so I could describe one meteor. By the time I came downstairs I wanted to simulate the whole shower.</description>
+    </item>
+    <item>
       <title>Introducing Task, a new primitive for agents</title>
       <link>https://asvskartheek.github.io/blog/introducing-task/</link>
       <guid>https://asvskartheek.github.io/blog/introducing-task/</guid>
